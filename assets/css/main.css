@@ -1,0 +1,401 @@
+/**
+ * Styles globaux pour le POC Contentieux SIDO – CXS
+ * Complète le thème Lucie Klesia avec des styles spécifiques à l'application
+ */
+
+/* ========================================
+   Variables CSS personnalisées
+   ======================================== */
+:root {
+  --app-header-height: 64px;
+  --app-content-padding: 24px;
+  --app-max-width: 1400px;
+}
+
+/* ========================================
+   Reset et styles de base
+   ======================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--lc-font-family, 'Roboto', sans-serif);
+  background-color: var(--lc-color-neutral-50, #f8f9fa);
+  color: var(--lc-color-neutral-900, #212529);
+}
+
+/* ========================================
+   Layout principal
+   ======================================== */
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-main {
+  flex: 1;
+  padding: var(--app-content-padding);
+  max-width: var(--app-max-width);
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ========================================
+   Header de l'application
+   Utilise les classes flex de lc-front-components via le template
+   ======================================== */
+.app-header {
+  height: var(--app-header-height);
+  background-color: var(--lc-color-primary-700, #1a5a96);
+  color: white;
+  padding: 0 var(--app-content-padding);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.app-header__title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.app-header__env {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.app-header__env--dev {
+  background-color: #ffc107;
+  color: #000;
+}
+
+.app-header__env--rec {
+  background-color: #17a2b8;
+  color: #fff;
+}
+
+.app-header__env--prod {
+  background-color: #28a745;
+  color: #fff;
+}
+
+/* ========================================
+   Breadcrumbs
+   ======================================== */
+.app-breadcrumbs {
+  padding: 16px 0;
+  font-size: 0.875rem;
+  color: var(--lc-color-neutral-600, #6c757d);
+}
+
+.app-breadcrumbs__link {
+  color: var(--lc-color-primary-600, #1a5a96);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.app-breadcrumbs__link:hover {
+  color: var(--lc-color-primary-800, #0d3a5f);
+  text-decoration: underline;
+}
+
+.app-breadcrumbs__current {
+  color: var(--lc-color-neutral-900, #212529);
+  font-weight: 500;
+}
+
+/* ========================================
+   Sections de page
+   ======================================== */
+.page-section {
+  background-color: white;
+  border-radius: 8px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.page-section__title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin: 0 0 16px 0;
+  color: var(--lc-color-neutral-800, #343a40);
+}
+
+/* ========================================
+   Champ de recherche
+   ======================================== */
+.search-bar {
+  margin-bottom: 24px;
+}
+
+.search-bar__input {
+  flex: 1;
+  max-width: 300px;
+  padding: 10px 16px;
+  border: 1px solid var(--lc-color-neutral-300, #dee2e6);
+  border-radius: 4px;
+  font-size: 0.875rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-bar__input:focus {
+  outline: none;
+  border-color: var(--lc-color-primary-500, #2196f3);
+  box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.1);
+}
+
+.search-bar__button {
+  padding: 10px 20px;
+  background-color: var(--lc-color-primary-600, #1a5a96);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.search-bar__button:hover {
+  background-color: var(--lc-color-primary-700, #155a8a);
+}
+
+/* ========================================
+   Détail dossier - Grille d'informations
+   ======================================== */
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--gutters--regular, 16px);
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutters--micro, 4px);
+}
+
+.detail-item__label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--lc-color-neutral-500, #adb5bd);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.detail-item__value {
+  font-size: 0.9375rem;
+  color: var(--lc-color-neutral-800, #343a40);
+}
+
+.detail-item__value--empty {
+  color: var(--lc-color-neutral-400, #ced4da);
+  font-style: italic;
+}
+
+/* ========================================
+   États de chargement et erreurs
+   Utilise les classes flex de lc-front-components
+   ======================================== */
+.loading-state,
+.error-state,
+.empty-state {
+  padding: var(--gutters--bigger, 48px);
+}
+
+.loading-state__spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--lc-color-neutral-200, #e9ecef);
+  border-top-color: var(--lc-color-primary-600, #1a5a96);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.error-state {
+  color: var(--lc-color-danger-600, #dc3545);
+}
+
+.empty-state {
+  color: var(--lc-color-neutral-500, #adb5bd);
+}
+
+/* ========================================
+   Modal - Contenu
+   ======================================== */
+.modal-content {
+  padding: 16px;
+}
+
+.modal-content__title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0 0 24px 0;
+  color: var(--lc-color-neutral-800, #343a40);
+}
+
+/* ========================================
+   Table - Styles additionnels
+   ======================================== */
+.table-container {
+  overflow-x: auto;
+}
+
+.table-clickable-row {
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.table-clickable-row:hover {
+  background-color: var(--lc-color-neutral-100, #f8f9fa);
+}
+
+/* ========================================
+   Utilitaires
+   Note: La plupart des utilitaires sont maintenant fournis par
+   lc-front-components (flex, gap, margin, padding, text)
+   Seuls les utilitaires spécifiques à l'application sont définis ici
+   ======================================== */
+
+/* Typographie spécifique */
+.font-mono {
+  font-family: 'Roboto Mono', 'Fira Code', Consolas, monospace;
+}
+
+/* Interactions */
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.cursor-default {
+  cursor: default;
+}
+
+/* ========================================
+   Modal Detail - Grille améliorée
+   ======================================== */
+.modal-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 600px) {
+  .modal-detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.modal-detail-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px;
+  background-color: var(--lc-color-neutral-50, #f8f9fa);
+  border-radius: 8px;
+}
+
+.modal-detail-item__icon {
+  flex-shrink: 0;
+  color: var(--lc-color-primary-600, #1a5a96);
+}
+
+.modal-detail-item__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.modal-detail-item__label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--lc-color-neutral-500, #6c757d);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.modal-detail-item__value {
+  font-size: 0.9375rem;
+  color: var(--lc-color-neutral-800, #343a40);
+  word-break: break-word;
+}
+
+/* ========================================
+   Modal Header et Footer personnalisés
+   ======================================== */
+.modal-header-custom {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.modal-header-custom__icon {
+  color: var(--lc-color-primary-600, #1a5a96);
+}
+
+.modal-header-custom__content {
+  flex: 1;
+}
+
+.modal-header-custom__title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--lc-color-neutral-800, #343a40);
+}
+
+.modal-header-custom__subtitle {
+  margin: 4px 0 0 0;
+  font-size: 0.875rem;
+  color: var(--lc-color-neutral-500, #6c757d);
+}
+
+.modal-footer-custom {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--lc-color-neutral-200, #e9ecef);
+}
+
+/* ========================================
+   Table empty state avec icône
+   ======================================== */
+.table-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  text-align: center;
+}
+
+.table-empty-state__icon {
+  color: var(--lc-color-neutral-300, #dee2e6);
+  margin-bottom: 16px;
+}
+
+.table-empty-state__text {
+  font-size: 0.9375rem;
+  color: var(--lc-color-neutral-500, #6c757d);
+  margin: 0;
+}

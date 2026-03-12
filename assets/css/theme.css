@@ -1,0 +1,13 @@
+/**
+ * Import du thème Lucie kmut
+ * Ce fichier centralise tous les imports du thème pour contourner 
+ * les restrictions d'exports du package @projetlucie/lc-front-theme
+ */
+
+@import "@lc-theme/_base.css";
+@import "@lc-theme/vars_colors.css";
+@import "@lc-theme/vars_fonts.css";
+@import "@lc-theme/vars_gutters.css";
+@import "@lc-theme/vars_background.css";
+@import "@lc-theme/vars_radius.css";
+@import "@lc-theme/vars_shadows.css";
